@@ -21,8 +21,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    ports:
-      - "5432:5432"
 
   redis:
     image: redis:7-alpine
@@ -39,8 +37,6 @@ services:
       timeout: 5s
       retries: 5
       start_period: 5s
-    ports:
-      - "6379:6379"
 
   app:
     build:
@@ -55,8 +51,6 @@ services:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
       NODE_ENV: production
-    ports:
-      - "${PORT:-3535}:${PORT:-3535}"
     networks:
       - remote-os-net
     depends_on:

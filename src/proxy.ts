@@ -7,7 +7,7 @@ import { recordApiBurst, recordOffHoursAccess, shouldThrottle } from "@/lib/intr
 
 const PUBLIC_PATHS = ["/api/auth", "/api/health", "/_next", "/favicon.ico", "/images", "/public", "/blog", "/onboarding"];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const forwarded = request.headers.get('x-forwarded-for');
   const ip = forwarded?.split(',')[0]?.trim() ?? '127.0.0.1';
@@ -49,7 +49,7 @@ export async function middleware(request: NextRequest) {
   // Off-hours anomaly detection
   recordOffHoursAccess({ ip, endpoint: pathname });
 
-  if (PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
+  if (pathname === "/" || PUBLIC_PATHS.some((p) => pathname.startsWith(p))) {
     return NextResponse.next();
   }
 
